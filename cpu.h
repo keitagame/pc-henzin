@@ -7,6 +7,15 @@
 
 typedef struct Bus Bus; 
 
+#define FLAG_C      0x01
+#define FLAG_Z      0x02
+#define FLAG_I      0x04
+#define FLAG_D      0x08
+#define FLAG_B      0x10
+#define FLAG_T      0x20
+#define FLAG_O      0x40
+#define FLAG_N      0x80
+
 typedef struct {
     uint8_t  a;
     uint8_t  x;
@@ -22,5 +31,8 @@ typedef struct {
 
 void cpu_reset(CPU *cpu, Bus *bus);
 int  cpu_step(CPU *cpu, Bus *bus);
+
+void cpu_set_irq(CPU *cpu, bool state);
+void cpu_trigger_nmi(CPU *cpu);
 
 #endif 
