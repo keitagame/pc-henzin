@@ -69,7 +69,14 @@ int main(int argc, char **argv) {
     pce_reset(&pce);
 
     
-    for (int i = 0; i < 10; i++) {
+    printf("Reset PC: $%04X\n", pce.bus.cpu.pc);
+
+    
+    int steps = 20; 
+    for (int i = 0; i < steps; i++) {
+        CPU *c = &pce.bus.cpu;
+        printf("[%03d] PC=$%04X A=$%02X X=$%02X Y=$%02X SP=$%02X P=$%02X\n",
+               i, c->pc, c->a, c->x, c->y, c->sp, c->p);
         pce_step(&pce);
     }
 
